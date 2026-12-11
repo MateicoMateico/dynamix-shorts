@@ -1,6 +1,8 @@
 {
   "composition": "BrandPromo",
-  "status": "draft",
+  "status": "published",
+  "trackerNote": "Published Dec 11 at 13:35.",
+  "schedule": {"date": "2026-12-11", "time": "13:35", "tz": "America/Argentina/Buenos_Aires", "platform": "tiktok"},
   "note": "Was approved without voice. Back to draft after adding the voiceover: review and approve again.",
   "caption": "Broken WordPress site? Custom plugin? AI automation? Fix. Build. Done. Book a 30-min call, link in bio.",
   "hashtags": ["#wordpress", "#webdevelopment", "#aiautomation", "#n8n", "#devstudio"],

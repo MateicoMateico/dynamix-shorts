@@ -1,0 +1,63 @@
+{
+  "composition": "BotSkit",
+  "status": "scripted",
+  "schedule": {
+    "date": "2027-01-09",
+    "time": "11:00",
+    "tz": "America/Argentina/Buenos_Aires",
+    "platform": "tiktok"
+  },
+  "title": "Clicking \"Update all\" on 37 WordPress plugins at once 😬",
+  "caption": "What is the worst that could happen? Staging first, a backup, and one plugin at a time. Trust us.",
+  "hashtags": [
+    "#devhumor",
+    "#wordpress",
+    "#webdev",
+    "#programmerhumor"
+  ],
+  "note": "\"There has been a critical error on this website.\" is the real message WordPress shows on a fatal error.",
+  "voice": {
+    "name": "am_michael",
+    "speed": 0.95
+  },
+  "props": {
+    "hook": {
+      "title": "Clicking \"Update all\" on 37 plugins",
+      "bot": "fix",
+      "say": "Clicking update all, on thirty-seven plugins at once. Bold move."
+    },
+    "slides": [
+      {
+        "pose": "fix",
+        "move": "enter",
+        "label": "Update all (37)",
+        "bubble": "What's the worst that could happen?",
+        "say": "What's the worst that could happen?"
+      },
+      {
+        "pose": "code",
+        "move": "shake",
+        "fx": "loading",
+        "bubble": "Almost there…",
+        "say": "Updating. Updating. Almost there."
+      },
+      {
+        "pose": "shield",
+        "move": "panic",
+        "fx": "error",
+        "label": "Critical error on this website",
+        "say": "There has been a critical error on this website."
+      },
+      {
+        "pose": "fix",
+        "move": "bounce",
+        "fx": "check",
+        "bubble": "Staging first. One at a time.",
+        "say": "Next time: staging first, a backup, and one plugin at a time."
+      }
+    ],
+    "outro": {
+      "say": "Want updates that don't break things? Book a thirty-minute call. Link in bio."
+    }
+  }
+}

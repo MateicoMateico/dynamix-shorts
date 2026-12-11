@@ -1,5 +1,6 @@
 import React from 'react';
 import {CalculateMetadataFunction, Composition} from 'remotion';
+import {BotSkit, skitTimeline, type SkitProps} from './compositions/BotSkit';
 import {BrandPromo, promoTimeline, type PromoProps} from './compositions/BrandPromo';
 import {buildTimeline} from './pacing';
 import {DevFact, ProjectCase, Tip} from './Short';
@@ -10,6 +11,7 @@ import tip from '../content/tip-001-slow-wordpress.json';
 import fact from '../content/fact-001-javascript-10-days.json';
 import kase from '../content/case-001-trade-compliance.json';
 import promo from '../content/promo-001-brand.json';
+import meme from '../content/meme-001-tiny-change.json';
 
 // Duration follows the script: the longer of reading time and voiceover per scene (see src/pacing.ts).
 // The voiceover manifest (public/voice/<voiceId>/manifest.json) is loaded here, so the Studio and
@@ -24,6 +26,12 @@ const fitPromo: CalculateMetadataFunction<PromoProps> = async ({props}) => {
   const voice = await loadVoice(props.voiceId);
   const p = {...props, voice};
   return {durationInFrames: promoTimeline(p).total, props: p};
+};
+
+const fitSkit: CalculateMetadataFunction<SkitProps> = async ({props}) => {
+  const voice = await loadVoice(props.voiceId);
+  const p = {...props, voice};
+  return {durationInFrames: skitTimeline(p).total, props: p};
 };
 
 const common = {fps: FPS, width: WIDTH, height: HEIGHT, durationInFrames: 600, calculateMetadata: fit};
@@ -42,6 +50,16 @@ export const RemotionRoot: React.FC = () => (
       defaultProps={{...(promo.props as PromoProps), voiceId: 'promo-001-brand'}}
       calculateMetadata={fitPromo}
       durationInFrames={645}
+      fps={FPS}
+      width={WIDTH}
+      height={HEIGHT}
+    />
+    <Composition
+      id="BotSkit"
+      component={BotSkit}
+      defaultProps={{...(meme.props as unknown as SkitProps), voiceId: 'meme-001-tiny-change'}}
+      calculateMetadata={fitSkit}
+      durationInFrames={600}
       fps={FPS}
       width={WIDTH}
       height={HEIGHT}

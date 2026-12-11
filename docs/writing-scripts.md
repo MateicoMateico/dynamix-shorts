@@ -5,9 +5,13 @@ from how much text there is (about 2.6 words per second, plus time for the anima
 
 ```json
 {
-  "composition": "Tip",            // Tip | DevFact | ProjectCase | BrandPromo
-  "status": "draft",               // draft → approved → published
+  "composition": "Tip",            // Tip | DevFact | ProjectCase | BrandPromo | BotSkit
+  "status": "scripted",            // see docs/workflow.md for the status values
+  "schedule": {"date": "2026-12-22", "time": "09:30", "tz": "America/Argentina/Buenos_Aires", "platform": "tiktok"},
+  "title": "TikTok title, under 90 characters",
   "caption": "Post caption...",
+  "trackerNote": "Optional short note for docs/tracker.md",
+  "note": "Sources and anything to check before publishing",
   "hashtags": ["#wordpress"],
   "voice": {"name": "am_michael", "speed": 0.95}, // optional, these are the defaults
   "props": {
@@ -103,6 +107,40 @@ and crop out end-client names, emails and any private data with `focus`.
   trim the `say` lines if a video runs long.
 - Preview with `npm run studio` after `npm run voice -- content/<script>.json`: pick the composition
   and paste the `props` into the props panel.
+
+## Dynabot memes (`BotSkit`)
+
+Short dev-humor sketches with an animated Dynabot (about 20–30 s). Same file shape as the other
+shorts, so the voiceover and captions work the same way: the `hook` is the setup, and each item in
+`slides` is a **beat** of the joke. The setup line stays on top during the beats, like a meme caption.
+
+```json
+"props": {
+  "hook": {"title": "It works on my machine", "bot": "code", "say": "Every developer has said it at least once."},
+  "slides": [
+    {"pose": "code", "move": "bounce", "fx": "check", "label": "npm run dev", "bubble": "Works perfectly!", "say": "On my laptop, everything works."},
+    {"pose": "shield", "move": "zoom", "fx": "error", "label": "Live site: blank page", "say": "On the live site: a blank page."}
+  ],
+  "outro": {"say": "We test before it ships. Book a thirty-minute call. Link in bio."}
+}
+```
+
+| Beat field | Values |
+| --- | --- |
+| `pose` | `fix`, `code`, `ai`, `fly`, `shield`, `wave`. A new pose pops in with a squash. |
+| `move` | `idle`, `enter` (slides in), `bounce` (hops with squash and stretch), `shake`, `panic` (runs side to side), `celebrate` (big jumps), `faint` (falls over), `zoom` (dramatic push in), `spin`, `peek` (rises from the bottom) |
+| `fx` | `error` (orange flash + shaking error card with `label`), `alarm` (pulsing orange glow), `loading` (bar stuck at 99%), `confetti`, `check` (big teal check), `sweat`, `zzz`, `dizzy` (orbiting dots) |
+| `label` | Typed mono line: a command, a client message, an error. Under 32 characters. |
+| `bubble` | Speech bubble from Dynabot. Under 60 characters. |
+| `flip` | `true` mirrors the bot. |
+| `say`, `seconds` | Same as other scenes. A beat lasts at least 2.8 s. |
+
+Keep the jokes about situations every developer knows. Never mock a real client.
+
+## Check before rendering
+
+`npm run check` validates every script without Remotion: compositions, slide kinds, required fields,
+logo names, poses, moves and effects, plus the length guides above.
 
 ## Dynabot poses
 

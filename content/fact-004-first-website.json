@@ -1,0 +1,64 @@
+{
+  "composition": "DevFact",
+  "status": "scripted",
+  "schedule": {
+    "date": "2027-01-04",
+    "time": "09:00",
+    "tz": "America/Argentina/Buenos_Aires",
+    "platform": "tiktok"
+  },
+  "title": "The first website ever is still online, and you can visit it 🌐",
+  "caption": "The first website ran on Tim Berners-Lee's NeXT computer at CERN. CERN restored it in 2013 and you can still browse it at info.cern.ch.",
+  "hashtags": [
+    "#devfacts",
+    "#webhistory",
+    "#webdev",
+    "#internet"
+  ],
+  "note": "Source: CERN, \"The birth of the Web\" and \"Where the web was born\" (home.cern): Berners-Lee invented the Web at CERN in 1989; the first website, info.cern.ch, was dedicated to the WWW project and hosted on his NeXT computer; in 2013 CERN started a project to restore it, browsable at info.cern.ch/hypertext/WWW/TheProject.html. The exact go-live date is not stated by CERN, so the script avoids it.",
+  "voice": {
+    "name": "am_michael",
+    "speed": 0.95
+  },
+  "props": {
+    "hook": {
+      "title": "The first website is still online",
+      "sub": "You can visit it today.",
+      "say": "The very first website in history is still online. You can visit it today."
+    },
+    "slides": [
+      {
+        "kind": "point",
+        "title": "info.cern.ch",
+        "body": "Built by Tim Berners-Lee at CERN, where he invented the Web in 1989.",
+        "bot": "ai",
+        "say": "It lives at info dot CERN dot C H. Tim Berners-Lee built it at CERN, where he invented the World Wide Web in 1989."
+      },
+      {
+        "kind": "point",
+        "title": "Hosted on a NeXT computer",
+        "body": "Just text and links, about the web project itself.",
+        "bot": "code",
+        "say": "It ran on his NeXT computer. Just text and links, explaining the web project itself."
+      },
+      {
+        "kind": "stat",
+        "value": "2013",
+        "label": "CERN restored it",
+        "body": "So anyone can browse the original pages.",
+        "source": "CERN, home.cern",
+        "say": "In 2013, CERN restored it, so anyone can still browse the original pages."
+      },
+      {
+        "kind": "point",
+        "title": "Simple still wins",
+        "body": "Fast and readable, decades later.",
+        "bot": "fly",
+        "say": "Decades later, it still loads instantly. Simple and fast still wins."
+      }
+    ],
+    "outro": {
+      "say": "Want a fast site that lasts? Book a thirty-minute call. Link in bio."
+    }
+  }
+}

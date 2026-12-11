@@ -1,0 +1,63 @@
+{
+  "composition": "BotSkit",
+  "status": "scripted",
+  "schedule": {
+    "date": "2026-12-20",
+    "time": "19:00",
+    "tz": "America/Argentina/Buenos_Aires",
+    "platform": "tiktok"
+  },
+  "title": "When someone says it's just a tiny change 🤖",
+  "caption": "\"It's just a tiny change\" are the most dangerous words in web dev. Dynabot survived. Barely.",
+  "hashtags": [
+    "#devhumor",
+    "#webdev",
+    "#programmerhumor",
+    "#wordpress"
+  ],
+  "voice": {
+    "name": "am_michael",
+    "speed": 0.95
+  },
+  "props": {
+    "hook": {
+      "title": "When someone says it's just a tiny change",
+      "bot": "ai",
+      "say": "When someone says: it's just a tiny change."
+    },
+    "slides": [
+      {
+        "pose": "fix",
+        "move": "enter",
+        "label": "\"just move one button\"",
+        "bubble": "Sure! Five minutes.",
+        "say": "Can you just move one button? Sure. Five minutes, tops."
+      },
+      {
+        "pose": "code",
+        "move": "shake",
+        "fx": "sweat",
+        "label": "47 files changed",
+        "bubble": "Why is the footer… gone?",
+        "say": "Forty-seven files later, the footer is somehow gone."
+      },
+      {
+        "pose": "shield",
+        "move": "panic",
+        "fx": "alarm",
+        "label": "\"also, can it be blue?\"",
+        "say": "And then: oh, and can it be blue now?"
+      },
+      {
+        "pose": "ai",
+        "move": "faint",
+        "fx": "dizzy",
+        "bubble": "Five minutes. Sure.",
+        "say": "Five minutes. Sure."
+      }
+    ],
+    "outro": {
+      "say": "Small changes, done right. Book a thirty-minute call. Link in bio."
+    }
+  }
+}

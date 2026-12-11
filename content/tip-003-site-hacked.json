@@ -1,0 +1,80 @@
+{
+  "composition": "Tip",
+  "status": "scripted",
+  "schedule": {
+    "date": "2026-12-28",
+    "time": "18:30",
+    "tz": "America/Argentina/Buenos_Aires",
+    "platform": "tiktok"
+  },
+  "title": "WordPress site hacked? Your first 3 moves",
+  "caption": "Think your site was hacked? Contain it, change every password, restore clean and update. Hacked right now? Link in bio.",
+  "hashtags": [
+    "#wordpress",
+    "#websecurity",
+    "#hacked",
+    "#webdev",
+    "#smallbusiness"
+  ],
+  "voice": {
+    "name": "am_michael",
+    "speed": 0.95
+  },
+  "props": {
+    "hook": {
+      "title": "Site hacked? Do this first",
+      "sub": "3 moves for the first hour.",
+      "bot": "shield",
+      "visual": {
+        "type": "logos",
+        "items": [
+          "wordpress"
+        ],
+        "size": 130
+      },
+      "say": "Think your WordPress site was hacked? Here are your first three moves."
+    },
+    "slides": [
+      {
+        "kind": "point",
+        "title": "Contain it",
+        "body": "Maintenance mode, and tell your hosting company.",
+        "bot": "shield",
+        "say": "One: contain it. Put the site in maintenance mode, and tell your hosting company."
+      },
+      {
+        "kind": "point",
+        "title": "Change every password",
+        "body": "WordPress admins, hosting, database, FTP.",
+        "say": "Two: change every password. WordPress admins, hosting, database, and FTP. Assume all of them leaked."
+      },
+      {
+        "kind": "point",
+        "title": "Restore and update",
+        "body": "Clean backup first, then update everything.",
+        "visual": {
+          "type": "flow",
+          "steps": [
+            "Clean backup",
+            "Update core, theme, plugins",
+            "Scan again"
+          ]
+        },
+        "say": "Three: restore a clean backup, update WordPress, your theme and every plugin, and scan again."
+      },
+      {
+        "kind": "checklist",
+        "title": "First hour",
+        "items": [
+          "Contain",
+          "New passwords",
+          "Clean restore + updates"
+        ],
+        "say": "Then find out how they got in, so it doesn't happen again."
+      }
+    ],
+    "outro": {
+      "say": "Hacked right now? Book a thirty-minute call. Link in bio."
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "composition": "BrandPromo",
+  "status": "scripted",
+  "schedule": {
+    "date": "2027-01-03",
+    "time": "12:00",
+    "tz": "America/Argentina/Buenos_Aires",
+    "platform": "tiktok"
+  },
+  "title": "New year, same broken website? Fix. Build. Done.",
+  "caption": "New year, same broken site? We fix WordPress sites, build custom plugins, web apps and AI automations. Book a 30-min call, link in bio.",
+  "hashtags": [
+    "#wordpress",
+    "#webdevelopment",
+    "#aiautomation",
+    "#devstudio"
+  ],
+  "note": "Same visuals as promo-001 (the BrandPromo scenes are fixed); only the voiceover changes.",
+  "voice": {
+    "name": "am_michael",
+    "speed": 0.95
+  },
+  "props": {
+    "scenes": [
+      {
+        "say": "New year, same broken site? We fix WordPress sites, fast."
+      },
+      {
+        "say": "We build custom plugins, web apps, and AI automations."
+      },
+      {
+        "say": "Tested. Shipped. On time."
+      },
+      {
+        "say": "[DynamixDev](/dˈInəmˌɪks dˈɛv/). Fix. Build. Done. Book a thirty-minute call."
+      }
+    ]
+  }
+}

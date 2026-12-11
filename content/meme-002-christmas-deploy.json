@@ -1,0 +1,62 @@
+{
+  "composition": "BotSkit",
+  "status": "scripted",
+  "schedule": {
+    "date": "2026-12-23",
+    "time": "19:30",
+    "tz": "America/Argentina/Buenos_Aires",
+    "platform": "tiktok"
+  },
+  "title": "Deploying to production on Christmas Eve 🎄 what could go wrong?",
+  "caption": "One quick fix before Christmas dinner. What could go wrong? Moral of the story: keep a backup. Happy holidays!",
+  "hashtags": [
+    "#devhumor",
+    "#programmerhumor",
+    "#webdev",
+    "#christmas"
+  ],
+  "voice": {
+    "name": "am_michael",
+    "speed": 0.95
+  },
+  "props": {
+    "hook": {
+      "title": "Deploying to production on Christmas Eve",
+      "bot": "fly",
+      "say": "Deploying to production on Christmas Eve. What could go wrong?"
+    },
+    "slides": [
+      {
+        "pose": "code",
+        "move": "bounce",
+        "label": "git push origin main",
+        "bubble": "Quick fix before dinner!",
+        "say": "Just one quick fix before dinner."
+      },
+      {
+        "pose": "code",
+        "move": "shake",
+        "fx": "loading",
+        "bubble": "Come on…",
+        "say": "Deploying. Ninety-nine percent. Come on."
+      },
+      {
+        "pose": "shield",
+        "move": "panic",
+        "fx": "error",
+        "label": "500 Internal Server Error",
+        "say": "Error five hundred. On Christmas Eve."
+      },
+      {
+        "pose": "fix",
+        "move": "celebrate",
+        "fx": "check",
+        "bubble": "Rolled back. Dinner saved.",
+        "say": "Good thing there was a backup. Rolled back, and dinner is saved."
+      }
+    ],
+    "outro": {
+      "say": "Deploy smart, then enjoy the holidays. Book a thirty-minute call. Link in bio."
+    }
+  }
+}

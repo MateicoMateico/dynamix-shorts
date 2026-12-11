@@ -1,0 +1,69 @@
+{
+  "composition": "ProjectCase",
+  "status": "scripted",
+  "schedule": {
+    "date": "2026-12-26",
+    "time": "11:00",
+    "tz": "America/Argentina/Buenos_Aires",
+    "platform": "tiktok"
+  },
+  "title": "We built our own Mercado Pago gateway for WordPress memberships",
+  "caption": "Paid Memberships Pro + Mercado Pago: our in-house gateway so WordPress membership sites can charge in Latin America.",
+  "hashtags": [
+    "#wordpress",
+    "#mercadopago",
+    "#php",
+    "#webdevelopment",
+    "#memberships"
+  ],
+  "note": "In-house product. Facts only from the \"Mercado Pago for PMPro\" card on dynamixdev.com/work/ (Dec 11, 2026): in-house gateway that lets Paid Memberships Pro sites charge in Latin America through Mercado Pago; PHP, Paid Memberships Pro, Mercado Pago. No metrics on the site, so none here. A screenshot of the plugin settings or checkout would make it stronger.",
+  "voice": {
+    "name": "am_michael",
+    "speed": 0.95
+  },
+  "props": {
+    "hook": {
+      "title": "Memberships, paid with Mercado Pago",
+      "sub": "Our gateway for Paid Memberships Pro",
+      "visual": {
+        "type": "logos",
+        "items": [
+          "wordpress",
+          "php",
+          "mercadopago"
+        ],
+        "size": 120
+      },
+      "say": "We built our own payment gateway, so WordPress membership sites can charge with Mercado Pago."
+    },
+    "slides": [
+      {
+        "kind": "beforeAfter",
+        "before": "A membership site on Paid Memberships Pro.",
+        "after": "Members across Latin America pay with Mercado Pago.",
+        "say": "Paid Memberships Pro runs membership sites on WordPress. We wanted it to charge through Mercado Pago, the way people pay in Latin America."
+      },
+      {
+        "kind": "stack",
+        "title": "What we built",
+        "items": [
+          "PHP gateway",
+          "Paid Memberships Pro",
+          "Mercado Pago"
+        ],
+        "body": "Plugs into the membership checkout.",
+        "say": "So we wrote a gateway in PHP. It plugs into Paid Memberships Pro and sends payments through Mercado Pago."
+      },
+      {
+        "kind": "point",
+        "title": "Built in-house",
+        "body": "One of our own products, built and maintained by DynamixDev.",
+        "bot": "shield",
+        "say": "It's one of our own products, built and maintained in-house."
+      }
+    ],
+    "outro": {
+      "say": "Need payments that fit your market? Book a thirty-minute call. Link in bio."
+    }
+  }
+}

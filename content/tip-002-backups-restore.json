@@ -1,0 +1,79 @@
+{
+  "composition": "Tip",
+  "status": "scripted",
+  "schedule": {
+    "date": "2026-12-22",
+    "time": "09:30",
+    "tz": "America/Argentina/Buenos_Aires",
+    "platform": "tiktok"
+  },
+  "title": "Do your website backups actually work? Check before the holidays",
+  "caption": "A backup you have never restored is just a hope. Automatic, off the server, and tested. Need a hand? Link in bio.",
+  "hashtags": [
+    "#wordpress",
+    "#webdev",
+    "#backups",
+    "#smallbusiness",
+    "#websecurity"
+  ],
+  "voice": {
+    "name": "am_michael",
+    "speed": 0.95
+  },
+  "props": {
+    "hook": {
+      "title": "Do your backups actually work?",
+      "sub": "Check before the holidays.",
+      "visual": {
+        "type": "logos",
+        "items": [
+          "wordpress"
+        ],
+        "size": 130
+      },
+      "say": "You have backups. But have you ever tried to restore one?"
+    },
+    "slides": [
+      {
+        "kind": "point",
+        "title": "Automatic, not manual",
+        "body": "Daily for stores, weekly for simple sites.",
+        "say": "One: make them automatic. Daily if you run a store, weekly for a simple site."
+      },
+      {
+        "kind": "point",
+        "title": "Stored off the server",
+        "body": "If the server dies, backups on it die too.",
+        "visual": {
+          "type": "flow",
+          "steps": [
+            "Your site",
+            "Automatic backup",
+            "Cloud storage"
+          ]
+        },
+        "say": "Two: keep a copy off the server. If your hosting goes down, backups stored on it go down too."
+      },
+      {
+        "kind": "point",
+        "title": "Test a real restore",
+        "body": "On a staging copy, at least twice a year.",
+        "bot": "shield",
+        "say": "Three: test a real restore, on a staging copy. A backup you've never restored is just a hope."
+      },
+      {
+        "kind": "checklist",
+        "title": "Backup check",
+        "items": [
+          "Automatic",
+          "Off the server",
+          "Restore tested"
+        ],
+        "say": "Automatic, off the server, and tested. Then enjoy the holidays."
+      }
+    ],
+    "outro": {
+      "say": "Want us to set it up? Book a thirty-minute call. Link in bio."
+    }
+  }
+}

@@ -1,6 +1,7 @@
 {
   "composition": "DevFact",
-  "status": "draft",
+  "status": "scheduled",
+  "schedule": {"date": "2026-12-17", "time": "10:00", "tz": "America/Argentina/Buenos_Aires", "platform": "tiktok"},
   "note": "The 10 days were the first prototype, not the finished language. Primary source: Brendan Eich interviewed in IEEE Computer, 2012 ('JavaScript: Designing a Language in 10 Days', computer.org).",
   "caption": "JavaScript's first prototype took about 10 days to write, in May 1995. Some of its quirks are still with us. #devfacts",
   "hashtags": ["#javascript", "#programming", "#devfacts", "#webdev", "#coding"],

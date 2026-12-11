@@ -7,9 +7,12 @@
     "render": "node scripts/render.mjs",
     "render:all": "node scripts/render.mjs --all",
     "render:approved": "node scripts/render.mjs --status approved",
+    "render:new": "node scripts/render.mjs --status scripted",
     "render:promo": "node scripts/render.mjs content/promo-001-brand.json",
     "voice": "node scripts/render.mjs --voice-only",
     "voice:all": "node scripts/render.mjs --all --voice-only",
+    "check": "node scripts/check-content.mjs",
+    "tracker": "node scripts/tracker.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

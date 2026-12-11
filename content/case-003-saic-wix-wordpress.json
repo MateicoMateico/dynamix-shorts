@@ -1,0 +1,71 @@
+{
+  "composition": "ProjectCase",
+  "status": "scripted",
+  "trackerNote": "Confirm SAIC is happy to be featured before scheduling.",
+  "schedule": {
+    "date": "2027-01-07",
+    "time": "12:30",
+    "tz": "America/Argentina/Buenos_Aires",
+    "platform": "tiktok"
+  },
+  "title": "From Wix to WordPress: a scientific society with 900+ members",
+  "caption": "SAIC moved off Wix and onto WordPress: reorganized menus, 24 new pages, an institutional archive, event RSVPs and Mailchimp.",
+  "hashtags": [
+    "#wordpress",
+    "#wix",
+    "#webdevelopment",
+    "#casestudy",
+    "#webdesign"
+  ],
+  "note": "Facts only from the SAIC card on dynamixdev.com/work/ (Dec 11, 2026): full migration from Wix to WordPress with reorganized menus, an institutional archive, event RSVPs and Mailchimp; 900+ members; 24 new pages. No screenshots in the repo yet. Confirm SAIC is happy to be featured before publishing.",
+  "voice": {
+    "name": "am_michael",
+    "speed": 0.95
+  },
+  "props": {
+    "hook": {
+      "title": "From Wix to WordPress",
+      "sub": "SAIC · a scientific society",
+      "visual": {
+        "type": "logos",
+        "items": [
+          "wix",
+          "wordpress",
+          "mailchimp"
+        ],
+        "size": 120
+      },
+      "say": "A scientific society moved its whole site off Wix and onto WordPress. Here is what changed."
+    },
+    "slides": [
+      {
+        "kind": "beforeAfter",
+        "before": "A site on Wix.",
+        "after": "WordPress, with reorganized menus and room to grow.",
+        "say": "SAIC had their site on Wix. We migrated everything to WordPress, and reorganized the menus."
+      },
+      {
+        "kind": "stack",
+        "title": "What we built",
+        "items": [
+          "24 new pages",
+          "Institutional archive",
+          "Event RSVPs",
+          "Mailchimp"
+        ],
+        "say": "We built twenty-four new pages, an institutional archive, event RSVPs, and a Mailchimp connection."
+      },
+      {
+        "kind": "stat",
+        "value": "900+",
+        "label": "members",
+        "body": "Events, archive and news in one place.",
+        "bot": null,
+        "say": "Today the site serves a society of more than nine hundred members."
+      }
+    ],
+    "outro": {
+      "say": "Thinking of leaving Wix? Book a thirty-minute call. Link in bio."
+    }
+  }
+}

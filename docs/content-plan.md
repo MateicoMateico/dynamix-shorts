@@ -10,6 +10,7 @@ without spending all day on social media. Claude does the heavy lifting; Mateo a
 | Quick tip | `Tip` | One practical problem, 3 fixes, a checklist. WordPress, performance, security, automation. | Useful on its own, easy to save and share. |
 | Dev fact or trend | `DevFact` | A curious fact or a current trend from dev and tech in general (not only WordPress): AI, JavaScript, the web, tools. | Shows the studio is curious and current. |
 | Project case | `ProjectCase` | A real project: before → what we built → result with a number. | Proof. This is what sells. |
+| Dynabot meme | `BotSkit` | A short dev-humor sketch with an animated Dynabot ("it's just a tiny change", Friday deploys). | Shareable, shows personality. |
 | Brand promo | `BrandPromo` | "Fix. Build. Done." promo (the first test video, slower). | Pin it on the profile; repost now and then. |
 
 Every video ends with the same end card: logo, "Fix. Build. Done.", Dynabot waving,
@@ -17,31 +18,29 @@ Every video ends with the same end card: logo, "Fix. Build. Done.", Dynabot wavi
 
 ## Cadence
 
-- Target: about **10 videos a month**, alternating weeks of **2 and 3** videos.
-- Rotation per 2-week block (5 videos): 2 tips, 2 dev facts or trends, 1 project case.
-- Each video goes to **Instagram Reels and TikTok**.
-- Suggested days: Tuesday and Thursday (plus Saturday on 3-video weeks). Adjust once
-  Metricool shows when the audience is active.
+- Since batch 2 (December 2026): **4 videos a week on TikTok** (@dynamixdev), at varied times
+  (morning, midday, evening) to learn when the audience is active.
+- Each week: one **Dynabot meme** (`BotSkit`) plus three of tip / dev fact / project case, and a
+  brand promo about once a month.
+- Instagram Reels later (see [options.md](options.md)).
 
 ## Publishing with Metricool (free plan)
 
-- Free plan: 1 brand, 20 scheduled posts a month, no API access, so scheduling is done by hand in Metricool.
-- 10 videos × 2 networks = 20 posts if one video to two networks counts as two posts.
-  **Not verified yet** whether a single post to two networks counts as 1 or 2. Check it on the
-  first scheduled week. If it counts as 1, there is room for up to 20 videos a month.
-- If the limit runs short, publish TikTok natively from the phone and schedule only Instagram.
+- Free plan: 1 brand, about 20 scheduled posts per calendar month, no API on the free plan.
+- 4 a week is about 17 a month, which keeps **2 slots a month free for specials**.
+- Full process, commands and status values: [workflow.md](workflow.md). What's published, scheduled
+  or still a draft: [tracker.md](tracker.md).
 
-## Weekly workflow
+## Monthly workflow
 
-1. **Monday: scripts.** Claude drafts the week's scripts as JSON files in `content/`
-   (`status: "draft"`), picking from the backlog in `docs/script-backlog.md`.
-2. **Review.** Mateo reads the scripts and the captions, edits anything, and sets `status: "approved"`.
-3. **Render.** `npm run render:approved` renders every approved script to `out/` with leveled audio.
-4. **Check.** Watch each video once on a phone (text size, timing, typos).
-5. **Schedule.** Upload to Metricool with the caption and hashtags from the JSON file, for IG + TikTok.
-6. **Archive.** Set `status: "published"` and add the publish date. Commit.
+1. **Scripts.** Claude writes the next month's scripts in `content/` (`status: "scripted"`) with
+   date, time, title, caption and hashtags, and pushes them to `main`.
+2. **Render.** Mateo pulls and runs `npm run render:new` (or `npm run render:all`) on the render PC.
+3. **Check and upload.** Mateo watches each video once on the phone and uploads the batch to Drive.
+4. **Schedule.** Claude proposes the batch and schedules it in Metricool after Mateo's yes.
+5. **Track.** Statuses move to `published` in the scripts and `npm run tracker` updates [tracker.md](tracker.md).
 
-Time for Mateo: about 20–30 minutes a week (review + scheduling).
+Details: [workflow.md](workflow.md). Time for Mateo: one render session and one upload a month, plus a yes.
 
 ## Rules for every video
 
@@ -61,7 +60,8 @@ Time for Mateo: about 20–30 minutes a week (review + scheduling).
 
 - [x] Real logo files (in `public/brand/`).
 - [x] Dynabot poses from dynamixdev.com (6 poses in `public/img/`).
-- [ ] Instagram professional account and TikTok business account, connected to Metricool.
+- [x] TikTok connected to Metricool (@dynamixdev, December 2026).
+- [ ] Instagram professional account, connected to Metricool (later).
 - [ ] Verify the Metricool post count rule (1 or 2 posts for one video on two networks).
 - [x] Voiceover: Kokoro-82M, free and local (Apache-2.0 weights), one line per scene with
       word-by-word captions (decided December 2026). edge-tts was ruled out: not licensed for

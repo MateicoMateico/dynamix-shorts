@@ -1,0 +1,63 @@
+{
+  "composition": "BotSkit",
+  "status": "scripted",
+  "schedule": {
+    "date": "2027-01-02",
+    "time": "20:00",
+    "tz": "America/Argentina/Buenos_Aires",
+    "platform": "tiktok"
+  },
+  "title": "\"It works on my machine\" 💻 every developer, at least once",
+  "caption": "Every developer has said it at least once. That is why we test on staging before anything goes live.",
+  "hashtags": [
+    "#devhumor",
+    "#programmerhumor",
+    "#webdev",
+    "#coding"
+  ],
+  "voice": {
+    "name": "am_michael",
+    "speed": 0.95
+  },
+  "props": {
+    "hook": {
+      "title": "It works on my machine",
+      "bot": "code",
+      "say": "Every developer has said it at least once: it works on my machine."
+    },
+    "slides": [
+      {
+        "pose": "code",
+        "move": "bounce",
+        "fx": "check",
+        "label": "npm run dev",
+        "bubble": "Works perfectly!",
+        "say": "On my laptop, everything works perfectly."
+      },
+      {
+        "pose": "shield",
+        "move": "zoom",
+        "fx": "error",
+        "label": "Live site: blank page",
+        "say": "On the live site: a blank white page."
+      },
+      {
+        "pose": "ai",
+        "move": "spin",
+        "fx": "dizzy",
+        "bubble": "But… it works on my machine!",
+        "say": "But it works on my machine!"
+      },
+      {
+        "pose": "fix",
+        "move": "bounce",
+        "label": "deploy to staging first",
+        "bubble": "Lesson learned.",
+        "say": "Lesson learned: same setup everywhere, and staging before anything goes live."
+      }
+    ],
+    "outro": {
+      "say": "We test before it ships. Book a thirty-minute call. Link in bio."
+    }
+  }
+}

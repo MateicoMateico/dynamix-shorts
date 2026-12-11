@@ -1,0 +1,78 @@
+{
+  "composition": "Tip",
+  "status": "scripted",
+  "schedule": {
+    "date": "2027-01-05",
+    "time": "19:30",
+    "tz": "America/Argentina/Buenos_Aires",
+    "platform": "tiktok"
+  },
+  "title": "3 automations every small business should set up this year",
+  "caption": "New year, less busywork: leads straight to your CRM, automatic invoice reminders and a weekly report in your inbox. Link in bio.",
+  "hashtags": [
+    "#automation",
+    "#n8n",
+    "#smallbusiness",
+    "#aiautomation",
+    "#productivity"
+  ],
+  "voice": {
+    "name": "am_michael",
+    "speed": 0.95
+  },
+  "props": {
+    "hook": {
+      "title": "3 automations every small business needs",
+      "visual": {
+        "type": "logos",
+        "items": [
+          "n8n"
+        ],
+        "size": 130
+      },
+      "say": "New year, less busywork. Three automations every small business should have."
+    },
+    "slides": [
+      {
+        "kind": "point",
+        "title": "Form → CRM",
+        "body": "Every lead lands in your CRM, with a ping to you.",
+        "visual": {
+          "type": "flow",
+          "steps": [
+            "Website form",
+            "n8n",
+            "CRM + alert"
+          ]
+        },
+        "say": "One: every form on your site goes straight into your CRM, and you get a ping. No lead gets lost."
+      },
+      {
+        "kind": "point",
+        "title": "Invoice reminders",
+        "body": "Polite follow-ups go out on their own when a payment is late.",
+        "say": "Two: invoice reminders. Polite follow-ups go out automatically when a payment is late."
+      },
+      {
+        "kind": "point",
+        "title": "Weekly report",
+        "body": "Sales, leads and traffic in your inbox every Monday.",
+        "say": "Three: a weekly report. Sales, leads, and traffic, in your inbox every Monday morning."
+      },
+      {
+        "kind": "stack",
+        "title": "How we build them",
+        "items": [
+          "n8n",
+          "APIs",
+          "AI agents",
+          "Your current tools"
+        ],
+        "say": "We build these with n8n, APIs, and AI agents, connected to the tools you already use."
+      }
+    ],
+    "outro": {
+      "say": "Want hours back every week? Book a thirty-minute call. Link in bio."
+    }
+  }
+}

@@ -1,6 +1,7 @@
 {
   "composition": "Tip",
-  "status": "draft",
+  "status": "scheduled",
+  "schedule": {"date": "2026-12-15", "time": "18:00", "tz": "America/Argentina/Buenos_Aires", "platform": "tiktok"},
   "caption": "Slow WordPress site? Before you pay for a new host, check these 3 things. Need a hand? Link in bio.",
   "hashtags": [
     "#wordpress",

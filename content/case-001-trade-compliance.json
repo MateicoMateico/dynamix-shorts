@@ -1,6 +1,8 @@
 {
   "composition": "ProjectCase",
-  "status": "draft",
+  "status": "metricool-draft",
+  "trackerNote": "Still a draft in Metricool: it won't publish until it's confirmed there. Confirm GSL is happy to be featured.",
+  "schedule": {"date": "2026-12-19", "time": "12:00", "tz": "America/Argentina/Buenos_Aires", "platform": "tiktok"},
   "note": "Facts and images taken from the public case study on dynamixdev.com/work/gsl-comercio-exterior/. The tracker screenshot (gsl-tracker-zoom) is cropped to the progress and alerts columns so no end-client names show. Confirm the client is happy to be featured before publishing.",
   "caption": "From a product catalog to the system a trade-compliance team runs on every day. Built on WordPress.",
   "hashtags": ["#wordpress", "#webdevelopment", "#casestudy", "#customsoftware", "#php"],

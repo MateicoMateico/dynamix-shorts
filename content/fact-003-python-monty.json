@@ -1,0 +1,69 @@
+{
+  "composition": "DevFact",
+  "status": "scripted",
+  "schedule": {
+    "date": "2026-12-30",
+    "time": "10:00",
+    "tz": "America/Argentina/Buenos_Aires",
+    "platform": "tiktok"
+  },
+  "title": "Python isn't named after the snake 🐍 It started as a holiday project",
+  "caption": "Guido van Rossum started Python over the 1989 Christmas holidays, and named it after Monty Python's Flying Circus.",
+  "hashtags": [
+    "#python",
+    "#devfacts",
+    "#programming",
+    "#coding"
+  ],
+  "note": "Source: Python docs, General Python FAQ (docs.python.org/3/faq/general.html): \"Why is it called Python?\" (he was reading the published scripts of Monty Python's Flying Circus; wanted a name that was short, unique and slightly mysterious) and \"Why was Python created in the first place?\" (Guido: \"During the 1989 Christmas holidays, I had a lot of time on my hand\").",
+  "voice": {
+    "name": "am_michael",
+    "speed": 0.95
+  },
+  "props": {
+    "hook": {
+      "title": "Python isn't named after the snake",
+      "visual": {
+        "type": "logos",
+        "items": [
+          "python"
+        ],
+        "size": 130
+      },
+      "say": "Python, one of the most popular languages in the world, isn't named after the snake."
+    },
+    "slides": [
+      {
+        "kind": "stat",
+        "value": "1989",
+        "label": "Guido van Rossum",
+        "body": "Started it over the Christmas holidays.",
+        "source": "Python docs, General Python FAQ",
+        "say": "Guido van Rossum started working on Python during the Christmas holidays of 1989."
+      },
+      {
+        "kind": "point",
+        "title": "Monty Python",
+        "body": "He was reading scripts from Monty Python's Flying Circus.",
+        "bot": "ai",
+        "say": "At the time, he was reading the scripts of Monty Python's Flying Circus, the British comedy show."
+      },
+      {
+        "kind": "point",
+        "title": "Short and mysterious",
+        "body": "He wanted a name that was short, unique and slightly mysterious.",
+        "say": "He wanted a name that was short, unique, and slightly mysterious. So: Python."
+      },
+      {
+        "kind": "point",
+        "title": "Holiday projects matter",
+        "body": "Some side projects end up running the world.",
+        "bot": "code",
+        "say": "So if you are coding over the holidays, who knows. Some side projects end up running the world."
+      }
+    ],
+    "outro": {
+      "say": "Got an idea worth building? Book a thirty-minute call. Link in bio."
+    }
+  }
+}
