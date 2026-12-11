@@ -1,0 +1,25 @@
+{
+  "name": "dynamix-shorts",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "node scripts/render.mjs",
+    "render:all": "node scripts/render.mjs --all",
+    "render:approved": "node scripts/render.mjs --status approved",
+    "render:promo": "node scripts/render.mjs content/promo-001-brand.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
+    "@remotion/cli": "^4.0.549",
+    "@types/react": "^19.3.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.549",
+    "typescript": "^7.0.2"
+  },
+  "description": "Remotion templates for DynamixDev vertical shorts (Instagram Reels / TikTok)"
+}
