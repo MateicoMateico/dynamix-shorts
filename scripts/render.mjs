@@ -1,33 +1,65 @@
 #!/usr/bin/env node
 // Render one or more scripts from content/ to out/<name>.mp4
 //   node scripts/render.mjs content/tip-001-slow-wordpress.json
-//   node scripts/render.mjs --all            (every content/*.json)
+//   node scripts/render.mjs --all             (every content/*.json)
 //   node scripts/render.mjs --status approved (only scripts with that status)
+// Any other --flag=value is passed straight to `remotion render`, e.g. --concurrency=12 or --gl=angle.
+//
+// Remotion's CLI is run with this same Node binary instead of through `npx`: on Windows `npx` is a
+// .cmd shim that spawnSync can't start without a shell, which made every render fail silently.
 import {spawnSync} from 'node:child_process';
-import {mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync} from 'node:fs';
-import {basename, join} from 'node:path';
+import {existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync} from 'node:fs';
+import {basename, dirname, join} from 'node:path';
 import {tmpdir} from 'node:os';
+import {fileURLToPath} from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const cli = join(root, 'node_modules', '@remotion', 'cli', 'remotion-cli.js');
+if (!existsSync(cli)) {
+  console.error('Remotion is not installed. Run `npm install` first.');
+  process.exit(1);
+}
 
 const args = process.argv.slice(2);
-let files = args.filter((a) => a.endsWith('.json'));
 const statusIdx = args.indexOf('--status');
+const wanted = statusIdx >= 0 ? args[statusIdx + 1] : undefined;
+let files = args.filter((a) => a.endsWith('.json'));
+const passThrough = args.filter(
+  (a, i) => a.startsWith('-') && a !== '--all' && a !== '--status' && !(statusIdx >= 0 && i === statusIdx + 1),
+);
+
 if (args.includes('--all') || statusIdx >= 0) {
-  files = readdirSync('content')
+  files = readdirSync(join(root, 'content'))
     .filter((f) => f.endsWith('.json'))
     .map((f) => join('content', f));
 }
 if (statusIdx >= 0) {
-  const wanted = args[statusIdx + 1];
-  files = files.filter((f) => JSON.parse(readFileSync(f, 'utf8')).status === wanted);
+  if (!wanted) {
+    console.error('--status needs a value, e.g. --status approved');
+    process.exit(1);
+  }
+  files = files.filter((f) => JSON.parse(readFileSync(join(root, f), 'utf8')).status === wanted);
 }
 if (files.length === 0) {
   console.error('Nothing to render. Pass content/*.json files, --all, or --status <status>.');
   process.exit(1);
 }
 
-mkdirSync('out', {recursive: true});
+const remotion = (cliArgs) => {
+  const r = spawnSync(process.execPath, [cli, ...cliArgs], {stdio: 'inherit', cwd: root});
+  if (r.error) console.error(`  could not start Remotion: ${r.error.message}`);
+  return r.status ?? 1;
+};
+
+mkdirSync(join(root, 'out'), {recursive: true});
+const done = [];
 for (const file of files) {
-  const script = JSON.parse(readFileSync(file, 'utf8'));
+  const path = existsSync(file) ? file : join(root, file);
+  if (!existsSync(path)) {
+    console.error(`Not found: ${file}`);
+    process.exit(1);
+  }
+  const script = JSON.parse(readFileSync(path, 'utf8'));
   if (!script.composition || !script.props) {
     console.error(`Skipping ${file}: needs "composition" and "props".`);
     continue;
@@ -38,24 +70,31 @@ for (const file of files) {
   const out = join('out', `${name}.mp4`);
   const raw = join('out', `${name}.raw.mp4`);
   console.log(`\n▶ ${script.composition}  ${file}  →  ${out}`);
-  const r = spawnSync('npx', ['remotion', 'render', script.composition, raw, `--props=${propsFile}`], {stdio: 'inherit'});
-  if (r.status !== 0) process.exit(r.status ?? 1);
+  const started = Date.now();
+  const status = remotion(['render', script.composition, raw, `--props=${propsFile}`, ...passThrough]);
+  rmSync(propsFile, {force: true});
+  if (status !== 0) {
+    console.error(`\n✖ Render failed for ${file} (exit code ${status}).`);
+    process.exit(status);
+  }
   normalize(raw, out);
+  const secs = ((Date.now() - started) / 1000).toFixed(1);
+  console.log(`  done in ${secs} s`);
+  done.push(`${out}  (${secs} s)`);
 }
+if (done.length > 1) console.log(`\nRendered ${done.length} videos:\n  ${done.join('\n  ')}`);
 
 // Level the audio to about -14 LUFS with peaks under -1.5 dBTP (the usual target for
 // Reels/TikTok) using the ffmpeg that ships with Remotion. The video stream is copied untouched.
 function normalize(raw, out) {
-  const n = spawnSync(
-    'npx',
-    ['remotion', 'ffmpeg', '-v', 'error', '-y', '-i', raw, '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out],
-    {stdio: 'inherit'},
+  const status = remotion(
+    ['ffmpeg', '-v', 'error', '-y', '-i', raw, '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out],
   );
-  if (n.status === 0) {
-    rmSync(raw);
+  if (status === 0) {
+    rmSync(join(root, raw));
     console.log(`  audio leveled → ${out}`);
   } else {
-    renameSync(raw, out);
+    renameSync(join(root, raw), join(root, out));
     console.warn('  could not level the audio, kept the raw render');
   }
 }

@@ -15,13 +15,15 @@ and end with the same CTA card: "Book a 30-min call →" and dynamixdev.com.
 
 ## Setup
 
-Requires Node 18+.
+Requires Node 20.19+ or 22.12+ (the bundler, rspack, asks for that; older Node 22 works with a warning).
+Works on Windows, macOS, Linux and WSL.
 
 ```bash
 npm install
 ```
 
-The first render downloads Remotion's headless Chrome (about 100 MB).
+The first render downloads Remotion's headless Chrome (about 130 MB) into `node_modules/.remotion/`.
+To get it out of the way before the first render: `npx remotion browser ensure`.
 
 ## Render
 
@@ -39,8 +41,35 @@ npm run render:all
 npm run render:promo
 ```
 
-Videos land in `out/<script-name>.mp4`. After rendering, the script levels the audio to about
--14 LUFS (peaks under -1.5 dBTP), the usual target for Reels and TikTok.
+Videos land in `out/<script-name>.mp4` (ignored by git). After rendering, the script levels the audio to about
+-14 LUFS (peaks under -1.5 dBTP), the usual target for Reels and TikTok, and prints how long each video took.
+
+### Extra render flags
+
+Any other `--flag=value` goes straight to `remotion render`:
+
+```bash
+node scripts/render.mjs content/tip-001-slow-wordpress.json --concurrency=12
+```
+
+**PowerShell note:** PowerShell's `npm` wrapper swallows the first `--`, so
+`npm run render:approved -- --concurrency=12` silently drops the flag. Use `npm.cmd` instead
+(`npm.cmd run render:approved -- --concurrency=12`) or call `node scripts/render.mjs` directly.
+Passing a file (`npm run render -- content/x.json`) works fine either way.
+
+### Render times (ASUS ROG Zephyrus G16: i7-13620H, RTX 4060 Laptop, Windows 11, on AC power)
+
+`tip-001-slow-wordpress`, 39 s of video (1,170 frames):
+
+| Setting | Time |
+| --- | --- |
+| Default (CPU, concurrency 8) | **~49 s** |
+| `--concurrency=12` / `16` | 49 s / 47 s (no real gain) |
+| `--gl=angle` (GPU via Direct3D) | 63 s (slower) |
+| `--gl=swangle` | 132 s |
+
+Rule of thumb: about one second of rendering per second of video. GPU acceleration does not help
+these templates: they are text, CSS and images with no WebGL, so leave `--gl` at its default.
 
 Plain Remotion works too:
 
