@@ -133,7 +133,7 @@ const motion = (move: Move, f: number, fps: number): Motion => {
     }
     case 'peek': {
       const p = spring({frame: f - 4, fps, config: {damping: 15, stiffness: 70}});
-      m.dy = interpolate(p, [0, 1], [BOT_H, BOT_H * 0.3]) + Math.sin(f / 14) * 8;
+      m.dy = interpolate(p, [0, 1], [BOT_H, 0]) + Math.sin(f / 14) * 8;
       m.rot = Math.sin(f / 10) * 5;
       break;
     }
