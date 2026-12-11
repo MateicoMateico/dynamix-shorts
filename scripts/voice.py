@@ -11,7 +11,7 @@ and writes, under public/voice/<script-name>/:
   - manifest.json with each scene's text, file, duration and word timings (for the captions)
 
 Scenes whose text, voice and speed didn't change are not generated again.
-Voice and speed come from the script's "voice" field ({"name": "af_heart", "speed": 0.95}).
+Voice and speed come from the script's "voice" field ({"name": "am_michael", "speed": 0.95}).
 """
 import hashlib
 import json
@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 SAMPLE_RATE = 24000
-DEFAULT_VOICE = "af_heart"
+DEFAULT_VOICE = "am_michael"  # brand voice, picked December 2026
 DEFAULT_SPEED = 0.95
 ROOT = Path(__file__).resolve().parent.parent
 

@@ -4,7 +4,7 @@
   "note": "Was approved without voice. Back to draft after adding the voiceover: review and approve again.",
   "caption": "Broken WordPress site? Custom plugin? AI automation? Fix. Build. Done. Book a 30-min call, link in bio.",
   "hashtags": ["#wordpress", "#webdevelopment", "#aiautomation", "#n8n", "#devstudio"],
-  "voice": {"name": "af_heart", "speed": 0.95},
+  "voice": {"name": "am_michael", "speed": 0.95},
   "props": {
     "scenes": [
       {"say": "Site down? Checkout broken? We fix WordPress sites, fast."},

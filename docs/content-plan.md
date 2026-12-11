@@ -65,7 +65,7 @@ Time for Mateo: about 20–30 minutes a week (review + scheduling).
 - [ ] Verify the Metricool post count rule (1 or 2 posts for one video on two networks).
 - [x] Voiceover: Kokoro-82M, free and local (Apache-2.0 weights), one line per scene with
       word-by-word captions (decided December 2026). edge-tts was ruled out: not licensed for
-      commercial use. Pick the final voice (default `af_heart`).
+      commercial use. Brand voice: `am_michael` (male, US English, speed 0.95).
 - [ ] Confirm the brand fonts (the template uses Poppins / DM Sans / JetBrains Mono, picked by eye).
 - [ ] After 4 weeks: review views, saves and profile visits per type and shift the mix.
 

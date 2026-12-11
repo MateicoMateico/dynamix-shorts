@@ -9,7 +9,7 @@
     "#webdesign",
     "#smallbusiness"
   ],
-  "voice": {"name": "af_heart", "speed": 0.95},
+  "voice": {"name": "am_michael", "speed": 0.95},
   "props": {
     "hook": {
       "title": "Slow WordPress site?",

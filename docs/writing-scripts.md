@@ -9,7 +9,7 @@ from how much text there is (about 2.6 words per second, plus time for the anima
   "status": "draft",               // draft → approved → published
   "caption": "Post caption...",
   "hashtags": ["#wordpress"],
-  "voice": {"name": "af_heart", "speed": 0.95},   // optional, these are the defaults
+  "voice": {"name": "am_michael", "speed": 0.95}, // optional, these are the defaults
   "props": {
     "hook": {
       "title": "Slow WordPress site?",
@@ -40,8 +40,9 @@ stretches to fit it.
   `[DynamixDev](/dˈInəmˌɪks dˈɛv/)`. The caption still shows the word in brackets.
 - The domain is read badly as written: say "Link in bio", or use `[dynamixdev.com](/dˈInəmˌɪks dˈɛv dˈɑt kˈɑm/)`.
 
-Voices (American English, `voice.name`): `af_heart` (default), `af_bella`, `am_michael`,
-`am_fenrir`, `am_puck`. `voice.speed` 0.95 keeps the pace unhurried; 0.9 is slower.
+Voices (American English, `voice.name`): `am_michael` (the brand voice, default), `am_fenrir`,
+`am_puck`, `af_heart`, `af_bella`. Full list: [VOICES.md](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md)
+(`am_` = male, `af_` = female). `voice.speed` 0.95 keeps the pace unhurried; 0.9 is slower.
 Turn captions off for a script with `"captions": false` in `props`.
 
 ## Hook
