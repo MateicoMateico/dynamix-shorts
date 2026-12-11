@@ -1,8 +1,9 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
-import {Body, Chip, CornerBot, Stack, Title} from '../components';
+import {Body, Chip, contentBottom, CornerBot, Stack, Title, titleSize} from '../components';
 import {C, F} from '../theme';
 import type {Pose, Slide} from '../types';
+import {VisualView} from '../visuals';
 
 const clampOpts = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
@@ -45,12 +46,12 @@ const Terminal: React.FC<{lines: string[]; at: number}> = ({lines, at}) => {
           const n = Math.min(l.length, budget);
           budget -= n;
           const typing = n > 0 && n < l.length;
-          const done = l.startsWith('✓');
+          const done = l.startsWith('âœ“');
           return (
             <div key={i} style={{color: done ? C.teal : colors[i % colors.length], minHeight: '1.7em', whiteSpace: 'pre-wrap'}}>
               <span style={{color: C.muted, opacity: 0.5}}>{i + 1} </span>
               {l.slice(0, n)}
-              {typing ? <span style={{color: C.teal}}>▍</span> : null}
+              {typing ? <span style={{color: C.teal}}>â–</span> : null}
             </div>
           );
         })}
@@ -98,6 +99,24 @@ export const slideCues = (s: Slide): {pop: number[]; ding: number[]; keys: numbe
   }
 };
 
+/** Frame at which a slide's visual comes in: after the text has landed. */
+const visualAt = (s: Slide) => {
+  switch (s.kind) {
+    case 'point':
+      return s.body ? (s.code ? 46 : 34) : 20;
+    case 'stat':
+      return s.body ? 40 : 30;
+    case 'checklist':
+      return 20 + s.items.length * 24;
+    case 'beforeAfter':
+      return 64;
+    case 'stack':
+      return 34 + s.items.length * 10;
+    default:
+      return 36;
+  }
+};
+
 export const SlideScene: React.FC<{
   slide: Slide;
   /** Position among the 'point' slides and how many there are (numbered "01 / 03"). */
@@ -105,9 +124,16 @@ export const SlideScene: React.FC<{
   pointCount: number;
   accent: string;
   defaultBot: Pose;
-}> = ({slide, pointIndex, pointCount, accent, defaultBot}) => {
-  const bot = slide.bot === undefined ? defaultBot : slide.bot;
+  /** Scene length in frames (visuals pace their animation to it). */
+  length: number;
+  /** Captions run along the bottom, so the content and the bot move up. */
+  captions: boolean;
+}> = ({slide, pointIndex, pointCount, accent, defaultBot, length, captions}) => {
+  // a visual takes the bot's place unless the script asks for the bot explicitly
+  const bot = slide.bot === undefined ? (slide.visual ? null : defaultBot) : slide.bot;
   const frame = useCurrentFrame();
+  // titles run smaller when a visual shares the slide
+  const ts = (t: string) => (slide.visual ? Math.min(titleSize(t), 104) : undefined);
   let content: React.ReactNode;
 
   switch (slide.kind) {
@@ -115,7 +141,7 @@ export const SlideScene: React.FC<{
       content = (
         <>
           {pointCount > 1 ? <Counter index={pointIndex} count={pointCount} accent={accent} /> : null}
-          <Title text={slide.title} at={6} />
+          <Title text={slide.title} at={6} size={ts(slide.title)} />
           {slide.body ? <Body text={slide.body} at={20} /> : null}
           {slide.code ? <Chip text={slide.code} at={34} color={C.yellow} size={34} /> : null}
         </>
@@ -126,9 +152,9 @@ export const SlideScene: React.FC<{
       content = (
         <>
           <div style={{transform: `scale(${0.7 + 0.3 * pop})`, transformOrigin: 'left center', opacity: pop}}>
-            <Title text={slide.value} at={4} color={C.teal} size={slide.value.length <= 5 ? 300 : slide.value.length <= 8 ? 220 : 150} />
+            <Title text={slide.value} at={4} color={C.teal} size={(slide.value.length <= 5 ? 300 : slide.value.length <= 8 ? 220 : 150) * (slide.visual ? 0.7 : 1)} />
           </div>
-          <Title text={slide.label} at={18} />
+          <Title text={slide.label} at={18} size={ts(slide.label)} />
           {slide.body ? <Body text={slide.body} at={32} /> : null}
           {slide.source ? (
             <div style={{fontFamily: F.mono, fontSize: 30, color: C.muted, opacity: interpolate(frame, [40, 52], [0, 0.8], clampOpts)}}>
@@ -142,7 +168,7 @@ export const SlideScene: React.FC<{
     case 'code':
       content = (
         <>
-          {slide.title ? <Title text={slide.title} at={6} /> : null}
+          {slide.title ? <Title text={slide.title} at={6} size={ts(slide.title)} /> : null}
           <Terminal lines={slide.lines} at={slide.title ? 20 : 8} />
           {slide.caption ? <Body text={slide.caption} at={slide.title ? 40 : 28} /> : null}
         </>
@@ -151,7 +177,7 @@ export const SlideScene: React.FC<{
     case 'checklist':
       content = (
         <>
-          {slide.title ? <Title text={slide.title} at={6} /> : null}
+          {slide.title ? <Title text={slide.title} at={6} size={ts(slide.title)} /> : null}
           {slide.items.map((t, i) => (
             <Chip key={t} text={t} check at={20 + i * 24} color={C.white} size={46} />
           ))}
@@ -161,7 +187,7 @@ export const SlideScene: React.FC<{
     case 'beforeAfter':
       content = (
         <>
-          {slide.title ? <Title text={slide.title} at={6} /> : null}
+          {slide.title ? <Title text={slide.title} at={6} size={ts(slide.title)} /> : null}
           <Card label="BEFORE" text={slide.before} color={C.orange} at={16} />
           <Card label="AFTER" text={slide.after} color={C.teal} at={44} />
         </>
@@ -170,7 +196,7 @@ export const SlideScene: React.FC<{
     case 'stack':
       content = (
         <>
-          {slide.title ? <Title text={slide.title} at={6} /> : null}
+          {slide.title ? <Title text={slide.title} at={6} size={ts(slide.title)} /> : null}
           <div style={{display: 'flex', flexWrap: 'wrap', gap: 20}}>
             {slide.items.map((t, i) => (
               <Chip key={t} text={t} at={22 + i * 10} size={40} float={false} />
@@ -184,10 +210,11 @@ export const SlideScene: React.FC<{
 
   return (
     <AbsoluteFill>
-      <Stack top={320} bottom={bot ? 1230 : 1380} gap={38}>
+      <Stack top={320} bottom={contentBottom({bot: !!bot, captions})} gap={38}>
         {content}
+        {slide.visual ? <VisualView visual={slide.visual} at={visualAt(slide)} length={length} /> : null}
       </Stack>
-      {bot ? <CornerBot pose={bot} /> : null}
+      {bot ? <CornerBot pose={bot} high={captions} /> : null}
     </AbsoluteFill>
   );
 };

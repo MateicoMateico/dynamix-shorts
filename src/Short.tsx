@@ -1,7 +1,9 @@
 import React from 'react';
 import {AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {Captions} from './captions';
 import {Background, Progress, Sfx, TopBrand, Wipe} from './components';
 import {buildTimeline} from './pacing';
+import {leadFrames, sceneVoice, type VoiceScene} from './voice';
 import {EndCard} from './scenes/EndCard';
 import {Hook} from './scenes/Hook';
 import {SlideScene, slideCues} from './scenes/Slides';
@@ -23,12 +25,26 @@ const SlideProgress: React.FC<{starts: number[]; lengths: number[]; count: numbe
   return <Progress count={count} index={idx - 1} localFrame={frame - starts[idx]} length={lengths[idx]} />;
 };
 
+/** One scene's voice line (and its captions), starting VOICE_LEAD seconds into the scene. */
+const SceneVoice: React.FC<{scene: VoiceScene | null; from: number; length: number; captions: boolean}> = ({scene, from, length, captions}) =>
+  scene ? (
+    <Sequence from={from} durationInFrames={length} layout="none">
+      <Sequence from={leadFrames} layout="none">
+        <Audio src={staticFile(scene.file)} />
+      </Sequence>
+      {captions ? <Captions words={scene.words} lead={leadFrames} /> : null}
+    </Sequence>
+  ) : null;
+
 export const Short: React.FC<ShortProps & {type: ShortType}> = (props) => {
-  const {type, hook, slides, outro, musicVolume = 0.5, voiceover} = props;
+  const {type, hook, slides, outro, musicVolume = 0.5, voice, captions: captionsOn = true} = props;
   const style = TYPE_STYLE[type];
   const {starts, lengths, total} = buildTimeline(props);
   const endIdx = starts.length - 1;
-  const music = voiceover ? musicVolume * 0.3 : musicVolume;
+  const lines = [hook.say, ...slides.map((s) => s.say), outro?.say].map((say, i) => sceneVoice(voice, i, say));
+  const hasVoice = lines.some(Boolean);
+  const captions = captionsOn && hasVoice;
+  const music = hasVoice ? musicVolume * 0.35 : musicVolume;
   const points = slides.map((s, i) => (s.kind === 'point' ? i : -1)).filter((i) => i >= 0);
 
   return (
@@ -36,7 +52,16 @@ export const Short: React.FC<ShortProps & {type: ShortType}> = (props) => {
       <Background />
 
       <Sequence from={starts[0]} durationInFrames={lengths[0]}>
-        <Hook kicker={hook.kicker ?? style.kicker} title={hook.title} sub={hook.sub} bot={hook.bot ?? style.hookBot} accent={style.accent} />
+        <Hook
+          kicker={hook.kicker ?? style.kicker}
+          title={hook.title}
+          sub={hook.sub}
+          bot={hook.bot ?? style.hookBot}
+          accent={style.accent}
+          visual={hook.visual}
+          length={lengths[0]}
+          captions={captions}
+        />
       </Sequence>
 
       {slides.map((s, i) => (
@@ -47,6 +72,8 @@ export const Short: React.FC<ShortProps & {type: ShortType}> = (props) => {
             pointCount={points.length}
             accent={style.accent}
             defaultBot={style.slideBot}
+            length={lengths[i + 1]}
+            captions={captions}
           />
         </Sequence>
       ))}
@@ -69,7 +96,10 @@ export const Short: React.FC<ShortProps & {type: ShortType}> = (props) => {
         src={staticFile('audio/music-bed.mp3')}
         volume={(f) => interpolate(f, [0, 10, total - 40, total], [0, music, music, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}
       />
-      {voiceover ? <Audio src={staticFile(voiceover)} /> : null}
+      {/* Voiceover: one line per scene. The end card repeats the CTA on screen, so it gets no captions. */}
+      {lines.map((scene, i) => (
+        <SceneVoice key={i} scene={scene} from={starts[i]} length={lengths[i]} captions={captions && i !== endIdx} />
+      ))}
 
       <Sfx src="whoosh.wav" at={0} volume={0.7} />
       <Sfx src="pop.wav" at={Math.min(30, 8 + Math.ceil((hook.kicker ?? style.kicker).length / 1.1))} volume={0.6} />

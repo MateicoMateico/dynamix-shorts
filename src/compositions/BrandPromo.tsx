@@ -1,16 +1,30 @@
 import React from 'react';
 import {AbsoluteFill, Audio, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Background, Body, Bot, Chip, Kicker, Stack, Title, TopBrand, Sfx, Wipe} from '../components';
+import {Captions} from '../captions';
 import {EndCard} from '../scenes/EndCard';
-import {C, F} from '../theme';
+import {C, F, FPS} from '../theme';
+import {leadFrames, sceneVoice, voiceSeconds, type VoiceData} from '../voice';
 
 // The first test short ("Fix. Build. Done."), re-timed about 1.5x slower after feedback.
-export const S2 = 170; // Build.
-export const S3 = 340; // Done.
-export const S4 = 480; // End card
-export const PROMO_DURATION = 645; // 21.5 s
+// Scene lengths in frames: Fix, Build, Done, end card. With a voiceover, a scene stretches to fit its line.
+const BASE = [170, 170, 140, 165];
 
-const SceneFix: React.FC = () => {
+export type PromoProps = {
+  /** Voiceover per scene: [Fix, Build, Done, end card]. */
+  scenes?: {say?: string}[];
+  voiceId?: string | null;
+  voice?: VoiceData | null;
+  captions?: boolean;
+};
+
+export const promoTimeline = (p: PromoProps) => {
+  const lengths = BASE.map((b, i) => Math.max(b, Math.round(voiceSeconds(sceneVoice(p.voice, i, p.scenes?.[i]?.say)) * FPS)));
+  const starts = lengths.map((_, i) => lengths.slice(0, i).reduce((a, b) => a + b, 0));
+  return {starts, lengths, total: starts[3] + lengths[3]};
+};
+
+const SceneFix: React.FC<{captions: boolean}> = ({captions}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const enter = spring({frame: frame - 6, fps, config: {damping: 16, stiffness: 55, mass: 1}});
@@ -25,9 +39,9 @@ const SceneFix: React.FC = () => {
       <Chip text="site back online" check at={104} x={84} y={1230} />
       <Bot
         pose="fly"
-        width={400}
-        x={interpolate(enter, [0, 1], [-650, 610])}
-        y={interpolate(enter, [0, 1], [1750, 930])}
+        width={captions ? 340 : 400}
+        x={interpolate(enter, [0, 1], [-650, captions ? 670 : 610])}
+        y={interpolate(enter, [0, 1], [1750, captions ? 840 : 930])}
         rotate={interpolate(enter, [0, 1], [32, 6])}
         glow
       />
@@ -116,11 +130,18 @@ const SceneDone: React.FC = () => {
   );
 };
 
-export const BrandPromo: React.FC = () => (
+export const BrandPromo: React.FC<PromoProps> = (props) => {
+  const {starts, lengths, total} = promoTimeline(props);
+  const [, S2, S3, S4] = starts;
+  const lines = [0, 1, 2, 3].map((i) => sceneVoice(props.voice, i, props.scenes?.[i]?.say));
+  const hasVoice = lines.some(Boolean);
+  const captions = (props.captions ?? true) && hasVoice;
+  const music = hasVoice ? 0.5 * 0.35 : 0.5;
+  return (
   <AbsoluteFill style={{backgroundColor: C.bg}}>
     <Background />
     <Sequence from={0} durationInFrames={S2}>
-      <SceneFix />
+      <SceneFix captions={captions} />
     </Sequence>
     <Sequence from={S2} durationInFrames={S3 - S2}>
       <SceneBuild />
@@ -128,7 +149,7 @@ export const BrandPromo: React.FC = () => (
     <Sequence from={S3} durationInFrames={S4 - S3}>
       <SceneDone />
     </Sequence>
-    <Sequence from={S4} durationInFrames={PROMO_DURATION - S4}>
+    <Sequence from={S4} durationInFrames={total - S4}>
       <EndCard />
     </Sequence>
     <Sequence from={0} durationInFrames={S4}>
@@ -140,8 +161,18 @@ export const BrandPromo: React.FC = () => (
 
     <Audio
       src={staticFile('audio/music-bed.mp3')}
-      volume={(f) => interpolate(f, [0, 10, PROMO_DURATION - 40, PROMO_DURATION], [0, 0.5, 0.5, 0], {extrapolateRight: 'clamp'})}
+      volume={(f) => interpolate(f, [0, 10, total - 40, total], [0, music, music, 0], {extrapolateRight: 'clamp'})}
     />
+    {lines.map((scene, i) =>
+      scene ? (
+        <Sequence key={i} from={starts[i]} durationInFrames={lengths[i]} layout="none">
+          <Sequence from={leadFrames} layout="none">
+            <Audio src={staticFile(scene.file)} />
+          </Sequence>
+          {captions && i < 3 ? <Captions words={scene.words} lead={leadFrames} /> : null}
+        </Sequence>
+      ) : null,
+    )}
     <Sfx src="whoosh.wav" at={0} volume={0.8} />
     <Sfx src="pop.wav" at={38} volume={0.7} />
     <Sfx src="pop.wav" at={80} volume={0.45} />
@@ -160,6 +191,7 @@ export const BrandPromo: React.FC = () => (
     <Sfx src="impact.wav" at={S4} volume={0.8} />
     <Sfx src="ding.wav" at={S4 + 70} volume={0.6} />
   </AbsoluteFill>
-);
+  );
+};
 
 

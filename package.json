@@ -8,6 +8,8 @@
     "render:all": "node scripts/render.mjs --all",
     "render:approved": "node scripts/render.mjs --status approved",
     "render:promo": "node scripts/render.mjs content/promo-001-brand.json",
+    "voice": "node scripts/render.mjs --voice-only",
+    "voice:all": "node scripts/render.mjs --all --voice-only",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -19,6 +21,7 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "remotion": "^4.0.549",
+    "simple-icons": "^16.40.0",
     "typescript": "^7.0.2"
   },
   "description": "Remotion templates for DynamixDev vertical shorts (Instagram Reels / TikTok)"

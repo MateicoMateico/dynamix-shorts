@@ -4,6 +4,8 @@ renders/
 *.mp4
 *.mov
 .remotion/
+# generated voiceover (npm run voice); reproducible from the "say" lines in content/
+public/voice/
 .DS_Store
 .env
 .env.*

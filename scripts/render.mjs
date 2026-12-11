@@ -3,13 +3,18 @@
 //   node scripts/render.mjs content/tip-001-slow-wordpress.json
 //   node scripts/render.mjs --all             (every content/*.json)
 //   node scripts/render.mjs --status approved (only scripts with that status)
+//   node scripts/render.mjs <files> --voice-only  (only generate the voiceover, no video)
+//   node scripts/render.mjs <files> --no-voice    (render without generating/using a voiceover)
 // Any other --flag=value is passed straight to `remotion render`, e.g. --concurrency=12 or --gl=angle.
+//
+// Scripts with "say" lines get a voiceover first (scripts/voice.py, Kokoro). On Windows that runs
+// inside WSL; set DYNAMIX_WSL_DISTRO to pick a distro other than the default one.
 //
 // Remotion's CLI is run with this same Node binary instead of through `npx`: on Windows `npx` is a
 // .cmd shim that spawnSync can't start without a shell, which made every render fail silently.
 import {spawnSync} from 'node:child_process';
 import {existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync} from 'node:fs';
-import {basename, dirname, join} from 'node:path';
+import {basename, dirname, join, relative, resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 
@@ -24,9 +29,10 @@ const args = process.argv.slice(2);
 const statusIdx = args.indexOf('--status');
 const wanted = statusIdx >= 0 ? args[statusIdx + 1] : undefined;
 let files = args.filter((a) => a.endsWith('.json'));
-const passThrough = args.filter(
-  (a, i) => a.startsWith('-') && a !== '--all' && a !== '--status' && !(statusIdx >= 0 && i === statusIdx + 1),
-);
+const OWN_FLAGS = ['--all', '--status', '--voice-only', '--no-voice'];
+const voiceOnly = args.includes('--voice-only');
+const noVoice = args.includes('--no-voice');
+const passThrough = args.filter((a, i) => a.startsWith('-') && !OWN_FLAGS.includes(a) && !(statusIdx >= 0 && i === statusIdx + 1));
 
 if (args.includes('--all') || statusIdx >= 0) {
   files = readdirSync(join(root, 'content'))
@@ -51,22 +57,51 @@ const remotion = (cliArgs) => {
   return r.status ?? 1;
 };
 
-mkdirSync(join(root, 'out'), {recursive: true});
-const done = [];
-for (const file of files) {
-  const path = existsSync(file) ? file : join(root, file);
+const scripts = files.map((file) => {
+  const path = existsSync(file) ? resolve(file) : join(root, file);
   if (!existsSync(path)) {
     console.error(`Not found: ${file}`);
     process.exit(1);
   }
-  const script = JSON.parse(readFileSync(path, 'utf8'));
+  return {file, path, name: basename(file, '.json'), script: JSON.parse(readFileSync(path, 'utf8'))};
+});
+
+// Every "say" line in a script, hook to outro (Short videos) or scenes[] (BrandPromo)
+const sayLines = ({props = {}}) =>
+  (props.hook ? [props.hook, ...(props.slides ?? []), props.outro ?? {}] : props.scenes ?? []).map((s) => s?.say).filter(Boolean);
+
+// 1. Voiceover (Kokoro). Only scenes whose text changed are generated again.
+const voiced = noVoice ? [] : scripts.filter((s) => sayLines(s.script).length > 0);
+if (voiced.length) {
+  console.log(`\n🎙  Voiceover for ${voiced.length} script(s)…`);
+  const rel = voiced.map((s) => relative(root, s.path).split('\\').join('/'));
+  const r =
+    process.platform === 'win32'
+      ? spawnSync(
+          'wsl.exe',
+          [...(process.env.DYNAMIX_WSL_DISTRO ? ['-d', process.env.DYNAMIX_WSL_DISTRO] : []), '--', 'bash', 'scripts/voice.sh', ...rel],
+          {stdio: 'inherit', cwd: root},
+        )
+      : spawnSync('bash', ['scripts/voice.sh', ...rel], {stdio: 'inherit', cwd: root});
+  if (r.error) console.error(`  could not start the voice generator: ${r.error.message}`);
+  if (r.status !== 0) {
+    console.error('\n✖ Voiceover failed. Fix it, or render without voice using --no-voice.');
+    process.exit(r.status ?? 1);
+  }
+}
+if (voiceOnly) process.exit(0);
+
+// 2. Video
+mkdirSync(join(root, 'out'), {recursive: true});
+const done = [];
+for (const {file, name, script} of scripts) {
   if (!script.composition || !script.props) {
     console.error(`Skipping ${file}: needs "composition" and "props".`);
     continue;
   }
-  const name = basename(file, '.json');
+  const props = {...script.props, voiceId: voiced.some((v) => v.name === name) ? name : null};
   const propsFile = join(tmpdir(), `dynamix-${name}-props.json`);
-  writeFileSync(propsFile, JSON.stringify(script.props));
+  writeFileSync(propsFile, JSON.stringify(props));
   const out = join('out', `${name}.mp4`);
   const raw = join('out', `${name}.raw.mp4`);
   console.log(`\n▶ ${script.composition}  ${file}  →  ${out}`);

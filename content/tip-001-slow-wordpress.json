@@ -9,27 +9,44 @@
     "#webdesign",
     "#smallbusiness"
   ],
+  "voice": {"name": "af_heart", "speed": 0.95},
   "props": {
     "hook": {
       "title": "Slow WordPress site?",
-      "sub": "Check these 3 things before you blame your host."
+      "sub": "Check these 3 things before you blame your host.",
+      "visual": {"type": "logos", "items": ["wordpress"], "size": 130},
+      "say": "Is your WordPress site slow? Before you blame your hosting, check these three things."
     },
     "slides": [
       {
         "kind": "point",
         "title": "Too many plugins",
-        "body": "Each one can add scripts and database queries. Remove what you don't use."
+        "body": "Each one can add scripts and database queries.",
+        "visual": {
+          "type": "plugins",
+          "active": 38,
+          "items": [
+            {"name": "Contact Form", "heavy": true},
+            {"name": "Slider Pro", "heavy": true, "unused": true},
+            {"name": "Social Share Buttons", "unused": true},
+            {"name": "SEO Toolkit"}
+          ]
+        },
+        "say": "One: too many plugins. Every plugin can load its own scripts and run extra database queries. If you're not using it, remove it."
       },
       {
         "kind": "point",
         "title": "Heavy images",
         "body": "Upload them at the size they're shown, in WebP.",
-        "code": "hero.png 4.2 MB → hero.webp 180 KB"
+        "visual": {"type": "filesize", "from": {"label": "hero.png", "kb": 4200}, "to": {"label": "hero.webp", "kb": 180}},
+        "say": "Two: heavy images. A four-megabyte photo at the top of your page slows everything down. Resize it, and save it as WebP."
       },
       {
         "kind": "point",
         "title": "No page caching",
-        "body": "A cache serves ready-made pages instead of building each one again."
+        "body": "Serve ready-made pages, not rebuilt ones.",
+        "visual": {"type": "cache"},
+        "say": "Three: no page caching. Without it, WordPress builds every page from scratch, for every visitor. A cache serves a ready-made copy instead."
       },
       {
         "kind": "checklist",
@@ -38,8 +55,13 @@
           "Audit plugins",
           "Compress images",
           "Turn on caching"
-        ]
+        ],
+        "visual": {"type": "gauge", "from": 41, "to": 92, "label": "Performance", "note": "example site · PageSpeed"},
+        "say": "Fix those three things, then run PageSpeed Insights again, and compare your score."
       }
-    ]
+    ],
+    "outro": {
+      "say": "Need a hand speeding up your site? Book a thirty-minute call. Link in bio."
+    }
   }
 }

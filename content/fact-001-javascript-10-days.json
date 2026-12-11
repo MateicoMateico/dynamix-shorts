@@ -1,32 +1,43 @@
 {
   "composition": "DevFact",
   "status": "draft",
-  "caption": "JavaScript's first version was written in about 10 days. Some of its quirks are still with us. #devfacts",
+  "note": "The 10 days were the first prototype, not the finished language. Primary source: Brendan Eich interviewed in IEEE Computer, 2012 ('JavaScript: Designing a Language in 10 Days', computer.org).",
+  "caption": "JavaScript's first prototype took about 10 days to write, in May 1995. Some of its quirks are still with us. #devfacts",
   "hashtags": ["#javascript", "#programming", "#devfacts", "#webdev", "#coding"],
+  "voice": {"name": "af_heart", "speed": 0.95},
   "props": {
     "hook": {
-      "title": "JavaScript was built in 10 days",
-      "sub": "And we still live with some of its quirks."
+      "title": "JavaScript's first version took 10 days",
+      "sub": "And we still live with some of its quirks.",
+      "visual": {"type": "logos", "items": ["javascript"], "size": 130},
+      "say": "The language behind almost every website was first written in just ten days."
     },
     "slides": [
       {
         "kind": "stat",
         "value": "1995",
         "label": "Brendan Eich, Netscape",
-        "body": "He wrote the first version in about 10 days.",
-        "source": "Brendan Eich interviews"
+        "body": "First prototype: about 10 days, in May 1995.",
+        "source": "Brendan Eich, IEEE Computer (2012)",
+        "visual": {"type": "days", "count": 10, "label": "May 1995 → first prototype"},
+        "say": "In May 1995, Brendan Eich wrote the first prototype at Netscape, in about ten days."
       },
       {
         "kind": "code",
         "title": "Quirks that shipped",
-        "lines": ["typeof null    // 'object'", "0.1 + 0.2      // 0.30000000000000004", "[] + {}        // '[object Object]'"]
+        "lines": ["typeof null  // 'object'", "'5' + 2      // '52'", "'5' - 2      // 3"],
+        "say": "Some of those early quirks are still here. [typeof](/tˈIp ˈʌv/) null says object. Add a string and a number, and five plus two is fifty-two."
       },
       {
         "kind": "point",
         "title": "Why it matters",
         "body": "Rushed decisions stick around. We plan before we code, so your project doesn't carry quirks for 30 years.",
-        "bot": "code"
+        "bot": "code",
+        "say": "Decisions made in a rush can stick around for decades. That's why we plan before we write a single line of code."
       }
-    ]
+    ],
+    "outro": {
+      "say": "Want a project built to last? Book a thirty-minute call. Link in bio."
+    }
   }
 }

@@ -255,14 +255,22 @@ export const Bot: React.FC<{
   );
 };
 
-/** Small bot that rises into the bottom-right corner of a slide. */
-export const CornerBot: React.FC<{pose: Pose; at?: number}> = ({pose, at = 4}) => {
+/**
+ * Small bot that rises into the bottom-right corner of a slide.
+ * With captions on, it sits smaller and higher so it ends above the caption line (y 1350).
+ */
+export const CornerBot: React.FC<{pose: Pose; at?: number; high?: boolean}> = ({pose, at = 4, high = false}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const rise = spring({frame: frame - at, fps, config: {damping: 15, stiffness: 80}});
-  const w = pose === 'code' ? 380 : 300;
-  return <Bot pose={pose} width={w} x={1080 - w - 40} y={interpolate(rise, [0, 1], [1950, 1250])} bob={8} glow={pose === 'fly'} />;
+  const w = high ? (pose === 'code' ? 290 : 230) : pose === 'code' ? 380 : 300;
+  const y = high ? 1010 : 1250;
+  return <Bot pose={pose} width={w} x={1080 - w - 40} y={interpolate(rise, [0, 1], [1950, y])} bob={8} glow={pose === 'fly'} />;
 };
+
+/** Vertical space for slide content, depending on what else shares the lower half. */
+export const contentBottom = ({bot, captions}: {bot: boolean; captions: boolean}) =>
+  captions ? (bot ? 990 : 1310) : bot ? 1230 : 1380;
 
 /** Diagonal teal swipe that covers the cut at frame `at`. */
 export const Wipe: React.FC<{at: number}> = ({at}) => {
