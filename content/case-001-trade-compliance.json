@@ -1,0 +1,31 @@
+{
+  "composition": "ProjectCase",
+  "status": "draft",
+  "note": "Facts taken from the public case study on dynamixdev.com. Confirm the client is happy to be featured before publishing.",
+  "caption": "From a product catalog to the system a trade-compliance team runs on every day. Built on WordPress.",
+  "hashtags": ["#wordpress", "#webdevelopment", "#casestudy", "#customsoftware", "#php"],
+  "props": {
+    "hook": {
+      "title": "A catalog that became their whole system",
+      "sub": "GSL Comercio Exterior · WordPress"
+    },
+    "slides": [
+      {
+        "kind": "beforeAfter",
+        "before": "A product catalog website.",
+        "after": "A trade-compliance system the team runs on every day."
+      },
+      {
+        "kind": "stack",
+        "title": "What we built",
+        "items": ["Certificates", "QR codes", "Bulk imports", "Progress tracker", "Alerts", "Exports"]
+      },
+      {
+        "kind": "stat",
+        "value": "150+",
+        "label": "procedures tracked",
+        "body": "Every procedure, document and deadline in one place."
+      }
+    ]
+  }
+}

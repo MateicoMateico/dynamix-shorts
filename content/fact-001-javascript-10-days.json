@@ -1,0 +1,32 @@
+{
+  "composition": "DevFact",
+  "status": "draft",
+  "caption": "JavaScript's first version was written in about 10 days. Some of its quirks are still with us. #devfacts",
+  "hashtags": ["#javascript", "#programming", "#devfacts", "#webdev", "#coding"],
+  "props": {
+    "hook": {
+      "title": "JavaScript was built in 10 days",
+      "sub": "And we still live with some of its quirks."
+    },
+    "slides": [
+      {
+        "kind": "stat",
+        "value": "1995",
+        "label": "Brendan Eich, Netscape",
+        "body": "He wrote the first version in about 10 days.",
+        "source": "Brendan Eich interviews"
+      },
+      {
+        "kind": "code",
+        "title": "Quirks that shipped",
+        "lines": ["typeof null    // 'object'", "0.1 + 0.2      // 0.30000000000000004", "[] + {}        // '[object Object]'"]
+      },
+      {
+        "kind": "point",
+        "title": "Why it matters",
+        "body": "Rushed decisions stick around. We plan before we code, so your project doesn't carry quirks for 30 years.",
+        "bot": "code"
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "composition": "Tip",
+  "status": "draft",
+  "caption": "Slow WordPress site? Before you pay for a new host, check these 3 things. Need a hand? Link in bio.",
+  "hashtags": [
+    "#wordpress",
+    "#webdev",
+    "#pagespeed",
+    "#webdesign",
+    "#smallbusiness"
+  ],
+  "props": {
+    "hook": {
+      "title": "Slow WordPress site?",
+      "sub": "Check these 3 things before you blame your host."
+    },
+    "slides": [
+      {
+        "kind": "point",
+        "title": "Too many plugins",
+        "body": "Each one can add scripts and database queries. Remove what you don't use."
+      },
+      {
+        "kind": "point",
+        "title": "Heavy images",
+        "body": "Upload them at the size they're shown, in WebP.",
+        "code": "hero.png 4.2 MB → hero.webp 180 KB"
+      },
+      {
+        "kind": "point",
+        "title": "No page caching",
+        "body": "A cache serves ready-made pages instead of building each one again."
+      },
+      {
+        "kind": "checklist",
+        "title": "Quick wins",
+        "items": [
+          "Audit plugins",
+          "Compress images",
+          "Turn on caching"
+        ]
+      }
+    ]
+  }
+}
